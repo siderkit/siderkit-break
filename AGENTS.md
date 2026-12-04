@@ -38,4 +38,6 @@
   `src-tauri/target/release/siderkit-break.exe` and the installer are newer
   than the last source or icon change.
 - **Commits.** Follow the workspace Git rules: without explicit authorization
-  in the current message, never run `git add` / `commit` / `push`.
+  in the current message, never run `git add` / `commit` / `push` / `merge` /
+  `rebase`. Authorization does not carry over to later edits, and a `commit`
+  approval does not imply `push`.

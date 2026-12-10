@@ -1,6 +1,6 @@
 # Release guide
 
-> Status: `1.0.4` is published on GitHub Releases and served through `https://dl.siderkit.com`. Every release before it was withdrawn on 2026-12-10, so `1.0.4` is the only tag kept on GitHub and the other remotes.
+> Status: `1.0.5` is published on GitHub Releases and served through `https://dl.siderkit.com` (2026-12-10). `1.0.4` stays online as the previous release; everything before it was withdrawn on 2026-12-10.
 
 ## Update host
 
@@ -42,7 +42,7 @@ The release keeps the manifest version identical in:
 - `src-tauri/Cargo.toml`
 - `src-tauri/tauri.conf.json`
 
-All three are now `1.0.4`, the license-only release that moves Break to `GPL-3.0-only`. Every earlier release was under `Apache-2.0`; those grants remain valid for copies already distributed, but the releases and tags were withdrawn so no new copy is handed out under the old license. There are no functional changes. The app reads the Tauri version at runtime for the About panel.
+All three are now `1.0.5`, the reminder-focus fix. `1.0.4` was the license-only release that moved Break to `GPL-3.0-only`; every earlier release was under `Apache-2.0`, and those grants remain valid for copies already distributed even though the releases and tags were withdrawn. The app reads the Tauri version at runtime for the About panel.
 
 ## Artifact matrix
 
@@ -57,6 +57,16 @@ All three are now `1.0.4`, the license-only release that moves Break to `GPL-3.0
 A release build adds `--config src-tauri/tauri.release.conf.json` to Windows. That config sets `bundle.createUpdaterArtifacts` and makes Tauri emit the `.sig` file next to the NSIS installer; it requires `TAURI_SIGNING_PRIVATE_KEY`. Since `1.0.3` the repository secret holds the empty-passphrase key (the whole key file on one line), so `release.yml` signs Windows without a local build. Do not use the release config for a local smoke build unless the key is set.
 
 The build workflow in `.github/workflows/build.yml` runs the same commands and uploads the bundles as workflow artifacts. It does not create a GitHub release.
+
+## CI build record (2026-12-10, 1.0.5)
+
+`1.0.5` fixes the reminder card stealing keyboard focus. Run `48561955354` on
+tag `v1.0.5` succeeded in all four jobs (Windows installer, macOS disk image,
+Linux packages, draft release). The draft release carried the usual nine
+unversioned assets. Both updater manifests were regenerated from its signed
+installer `.sig` with the 1.0.5 notes (`scripts/make-latest-json.mjs`) and
+uploaded over the REST API with `--clobber` before the draft was published. The
+live Worker manifest and the GitHub fallback both report `1.0.5`.
 
 ## CI build record (2026-11-26, 1.0.4)
 

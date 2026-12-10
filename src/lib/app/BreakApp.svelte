@@ -5,6 +5,7 @@
   import FocusDoneCard from '../components/FocusDoneCard.svelte';
   import ReminderCard from '../components/ReminderCard.svelte';
   import {
+    activateBreakCard,
     dismissNotice,
     fitBreakCard,
     getNotice,
@@ -161,6 +162,18 @@
     void hideBreakCard();
   }
 
+  /**
+   * A passive card is shown without keyboard access so it never interrupts
+   * typing elsewhere. Pointing at it is the signal that the user wants to
+   * interact, so give it focus before the click lands.
+   */
+  function activateCard(): void {
+    if (!isTauri) {
+      return;
+    }
+    void activateBreakCard();
+  }
+
   function startNextPhase(): void {
     if (!isTauri) {
       return;
@@ -175,6 +188,8 @@
     void timerStore.startCountdown(minutes);
   }
 </script>
+
+<svelte:window onpointerdown={activateCard} />
 
 <div bind:this={card}>
   {#if notice?.kind === 'CountdownDone'}

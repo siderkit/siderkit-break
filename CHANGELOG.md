@@ -2,6 +2,16 @@
 
 All notable changes to Siderkit Break are recorded here. `1.0.0` is the first stable release.
 
+## [1.0.5] - 2026-12-10
+
+### Fixed
+
+- **Reminder cards no longer take the keyboard away from your work.** A finished countdown, focus, or break card is shown passively unless Siderkit Break is already in front, so typing in another app, including an IME composition, is never interrupted. Point at the card to make it keyboard-interactive.
+
+### Changed
+
+- **Older releases were withdrawn.** Only `1.0.4` and later stay online; the pre-GPL releases and tags were removed from GitHub and the mirrors. Copies already distributed keep their Apache-2.0 grant.
+
 ## [1.0.4] - 2026-11-26
 
 ### Changed

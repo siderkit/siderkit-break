@@ -285,6 +285,11 @@ export function hideBreakCard(): Promise<void> {
   return invoke<void>('hide_break_card');
 }
 
+/** Restores keyboard access to a reminder card that was shown passively. */
+export function activateBreakCard(): Promise<void> {
+  return invoke<void>('activate_break_card');
+}
+
 /** Plays the built-in reminder chime without showing a system notification. */
 export function previewNotificationSound(preset?: SoundPreset, volume?: number): Promise<void> {
   if (preset === undefined && volume === undefined) {

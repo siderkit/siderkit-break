@@ -215,7 +215,7 @@ pub fn handle(app: &AppHandle, id: &str) {
         TOGGLE => engine_host::toggle_start_pause(app).map(|_| ()),
         SKIP => engine_host::skip(app).map(|_| ()),
         COLLAPSE => {
-            shell::hide_break_card(app);
+            crate::card::hide(app);
             Ok(())
         }
         OPEN => {

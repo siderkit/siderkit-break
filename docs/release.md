@@ -1,6 +1,6 @@
 # Release guide
 
-> Status: `1.0.4` is published on GitHub Releases and served through `https://dl.siderkit.com`. `1.0.3` stays online as the previous tag.
+> Status: `1.0.4` is published on GitHub Releases and served through `https://dl.siderkit.com`. Every release before it was withdrawn on 2026-12-10, so `1.0.4` is the only tag kept on GitHub and the other remotes.
 
 ## Update host
 
@@ -42,7 +42,7 @@ The release keeps the manifest version identical in:
 - `src-tauri/Cargo.toml`
 - `src-tauri/tauri.conf.json`
 
-All three are now `1.0.4`, the license-only release that moves Break to `GPL-3.0-only`. `1.0.3` and every earlier version stay under `Apache-2.0`. There are no functional changes. The app reads the Tauri version at runtime for the About panel.
+All three are now `1.0.4`, the license-only release that moves Break to `GPL-3.0-only`. Every earlier release was under `Apache-2.0`; those grants remain valid for copies already distributed, but the releases and tags were withdrawn so no new copy is handed out under the old license. There are no functional changes. The app reads the Tauri version at runtime for the About panel.
 
 ## Artifact matrix
 
@@ -409,7 +409,10 @@ Do not attach debug builds or the raw `target/` directory. Do not hand-edit
 
 ## Rollback
 
-If a release is defective, mark it as a pre-release on GitHub so
-`releases/latest` falls back to the previous release, or publish a higher patch
-version. The previous binaries stay online because every release keeps its own
-tag. Do not delete release assets and never reuse a version number.
+Only the latest release stays online, so there is no older release for
+`releases/latest` to fall back to. If a release is defective, either mark it as
+a pre-release (the manifest then points at nothing until a fix ships) or publish
+a higher patch version immediately; keep a local copy of the previous installer
+if a fast re-upload matters. The updater manifest is rebuilt per release, so an
+older installer can be re-attached to a new draft without reusing a version
+number. Never reuse a version number.

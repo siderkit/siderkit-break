@@ -40,12 +40,6 @@ pub fn show_main_window(app: &AppHandle) {
     }
 }
 
-pub fn hide_break_card(app: &AppHandle) {
-    if let Some(window) = app.get_webview_window("break") {
-        let _ = window.hide();
-    }
-}
-
 /// Fits the break window to the measured card. The width floor keeps long
 /// translations above the 320 px minimum instead of clipping the action row.
 pub fn resize_break_card(app: &AppHandle, width: f64, height: f64) -> Result<(), String> {
@@ -381,12 +375,13 @@ pub fn sync_windows(app: &AppHandle, snapshot: &TimerSnapshot, missed_deadline: 
         notice.is_some(),
         missed_deadline,
     ) {
-        // A card that opens while the next phase already runs must not take
-        // keyboard focus away from the user's work.
-        let steal_focus = notice.is_none() || snapshot.phase == Phase::Idle;
-        show_break_card(app, steal_focus);
+        // A card that opens while the user types elsewhere must not take
+        // keyboard focus away from their work: that cancels IME composition
+        // and can lose the text. Focus is only safe when this app already owns
+        // the foreground; every other card is passive until clicked.
+        crate::card::show(app);
     } else {
-        hide_break_card(app);
+        crate::card::hide(app);
     }
     if missed_deadline {
         show_main_window(app);
@@ -465,33 +460,6 @@ fn sync_overlay_size(app: &AppHandle, snapshot: &TimerSnapshot) {
             }
         }
     }
-}
-
-fn show_break_card(app: &AppHandle, steal_focus: bool) {
-    let Some(window) = app.get_webview_window("break") else {
-        return;
-    };
-    position_break_card(&window);
-    let _ = window.show();
-    // X11 ignores pre-map positioning, so repeat it once the card is visible.
-    #[cfg(target_os = "linux")]
-    position_break_card(&window);
-    if steal_focus {
-        let _ = window.set_focus();
-    }
-}
-
-fn position_break_card(window: &WebviewWindow) {
-    let Ok(Some(monitor)) = window.current_monitor() else {
-        return;
-    };
-    let work_area = monitor.work_area();
-    let Ok(size) = window.outer_size() else {
-        return;
-    };
-    let x = work_area.position.x + (work_area.size.width as i32 - size.width as i32) / 2;
-    let y = work_area.position.y + 48;
-    let _ = window.set_position(PhysicalPosition::new(x, y));
 }
 
 #[cfg(test)]

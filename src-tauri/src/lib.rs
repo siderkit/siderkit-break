@@ -1,3 +1,4 @@
+mod card;
 mod commands;
 mod context_menu;
 mod db;
@@ -179,6 +180,7 @@ pub fn run() {
             commands::write_history_workbook,
             commands::reveal_history_workbook,
             commands::hide_break_card,
+            commands::activate_break_card,
             commands::get_notice,
             commands::dismiss_notice,
             commands::preview_notification_sound,

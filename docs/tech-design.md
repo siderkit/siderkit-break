@@ -144,7 +144,7 @@ Platform notes:
 - About 360 wide, always on top, centered near the top of the primary monitor.
 - The window height follows the measured card so every locale and wrapped action row fits without clipping.
 - One window hosts four cards: a running break, focus complete, break complete, and countdown complete.
-- Focusable because it has buttons. It takes keyboard focus when the timer is waiting for the user; a break-complete card shown while focus already auto-started does not steal focus and closes itself after 8 seconds.
+- Focusable because it has buttons, but passive by default: it takes keyboard focus only when Siderkit Break already owns the foreground. A card that opens while the user types elsewhere (including a finished countdown) is shown non-focusable and never interrupts the active window; pointing at it restores focus. A break-complete card shown while focus already auto-started also closes itself after 8 seconds.
 - With reminders off, the window stays hidden at every boundary.
 - Full-screen “deep rest” is a separate, opt-in window; it must always have an emergency exit.
 

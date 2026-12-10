@@ -191,7 +191,13 @@ pub fn show_main_window(app: AppHandle) {
 
 #[tauri::command]
 pub fn hide_break_card(app: AppHandle) {
-    shell::hide_break_card(&app);
+    crate::card::hide(&app);
+}
+
+/// Gives a passive reminder card keyboard focus after the user points at it.
+#[tauri::command]
+pub fn activate_break_card(app: AppHandle) -> Result<(), String> {
+    crate::card::activate(&app)
 }
 
 /// Grows or shrinks the break card window to the measured card size.

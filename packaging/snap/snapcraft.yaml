@@ -1,0 +1,85 @@
+# Snapcraft draft. Register the name siderkit-break on snapcraft.io, then:
+#   snapcraft
+#   snapcraft upload --release=edge siderkit-break_1.0.5_amd64.snap
+#
+# Open questions before upload:
+# - Launch at login writes to ~/.config/autostart, which strict confinement
+#   does not expose by default; the snap needs an interface or the background
+#   portal for autostart.
+# - Global shortcuts and the tray need a manual test under the gnome extension.
+# - The single-instance DBus name must be verified against the plugin.
+name: siderkit-break
+base: core22
+version: '1.0.5'
+summary: A tiny, calm break reminder
+description: |
+  Siderkit Break keeps a focus timer out of your way with a tray presence and
+  a small always-on-top countdown. It is local-first, needs no account, and
+  ships 40 UI languages.
+grade: stable
+confinement: strict
+compression: lzo
+icon: src-tauri/icons/128x128.png
+
+layout:
+  /usr/lib/$SNAPCRAFT_ARCH_TRIPLET/webkit2gtk-4.1:
+    bind: $SNAP/usr/lib/$SNAPCRAFT_ARCH_TRIPLET/webkit2gtk-4.1
+
+apps:
+  siderkit-break:
+    command: usr/bin/siderkit-break
+    desktop: usr/share/applications/siderkit-break.desktop
+    extensions: [gnome]
+    plugs:
+      - home
+      - network
+      - audio-playback
+      - single-instance-plug
+    slots:
+      - single-instance
+
+plugs:
+  single-instance-plug:
+    interface: dbus
+    bus: session
+    name: com.siderkit.break.SingleInstance
+
+slots:
+  single-instance:
+    interface: dbus
+    bus: session
+    name: com.siderkit.break.SingleInstance
+
+parts:
+  siderkit-break:
+    plugin: dump
+    # Expects a clean checkout: run this on Linux without node_modules, dist,
+    # or src-tauri/target present.
+    source: .
+    build-snaps:
+      - node/22/stable
+      - rustup/latest/stable
+    build-packages:
+      - libwebkit2gtk-4.1-dev
+      - libayatana-appindicator3-dev
+      - librsvg2-dev
+      - libgtk-3-dev
+      - libxdo-dev
+      - libssl-dev
+      - libasound2-dev
+      - patchelf
+      - build-essential
+      - dpkg
+    stage-packages:
+      - libwebkit2gtk-4.1-0
+      - libayatana-appindicator3-1
+    override-build: |
+      set -eu
+      corepack enable
+      pnpm install --frozen-lockfile
+      pnpm tauri build --bundles deb
+      dpkg -x src-tauri/target/release/bundle/deb/*.deb "$SNAPCRAFT_PART_INSTALL/"
+      desktop="$SNAPCRAFT_PART_INSTALL/usr/share/applications/Siderkit Break.desktop"
+      mv "$desktop" "$SNAPCRAFT_PART_INSTALL/usr/share/applications/siderkit-break.desktop"
+      sed -i -e 's|^Icon=.*|Icon=/usr/share/icons/hicolor/128x128/apps/siderkit-break.png|' \
+        "$SNAPCRAFT_PART_INSTALL/usr/share/applications/siderkit-break.desktop"

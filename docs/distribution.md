@@ -99,16 +99,41 @@ China.
 
 ## 7. Next actions
 
-- [ ] Apply to SignPath Foundation with the repository URL and a `CODE_SIGNING.md`.
-- [ ] Prepare the winget manifest for `v1.0.4`.
-- [ ] Prepare the Homebrew Cask file.
-- [ ] Add AppStream metainfo and an AppImageHub entry.
-- [ ] Draft the Flatpak manifest and the snapcraft.yaml.
+- [x] Apply to SignPath Foundation with the repository URL and a `CODE_SIGNING.md`
+      (submitted 2026-12-10; waiting for review, no SLA).
+- [x] Prepare the winget manifest (`packaging/winget/`).
+- [x] Prepare the Homebrew Cask file (`packaging/homebrew/`).
+- [x] Add AppStream metainfo and prepare the Flatpak manifest (`packaging/flatpak/`).
+- [x] Draft the snapcraft.yaml (`packaging/snap/`).
+- [ ] Submit the prepared manifests to their stores once the release assets are final.
+- [ ] Add an AppImageHub entry.
 - [ ] Revisit Apple notarization and the Microsoft Store in the paid round.
 
 ## 8. Decisions recorded
 
 - 2026-12-10: reminder cards never steal keyboard focus (see
   [ADR-0005](adr/0005-passive-reminder-cards.md)).
-- 2026-12-10: old releases and tags withdrawn; only `v1.0.4` stays online.
+- 2026-12-10: pre-GPL releases and tags withdrawn; `1.0.4` and later stay online.
 - 2026-12-10: free distribution channels first; paid signing and stores later.
+- 2026-12-10: SignPath Foundation application submitted for code signing.
+
+## 9. SignPath application record
+
+| Field              | Value                                                                       |
+| ------------------ | --------------------------------------------------------------------------- |
+| Submitted          | 2026-12-10                                                                  |
+| Status             | Acknowledged by SignPath on 2026-12-10; waiting for review                  |
+| Account holder     | Siderkit Happy                                                              |
+| Contact email      | siderkit@163.com                                                            |
+| Project Name       | Siderkit Break                                                              |
+| Repository URL     | https://github.com/siderkit/siderkit-break                                  |
+| Homepage URL       | https://siderkit.com/                                                       |
+| Privacy Policy URL | https://github.com/siderkit/siderkit-break/blob/master/PRIVACY.md           |
+| Category           | Productivity                                                                |
+| Build System       | GitHub Actions                                                              |
+| Tagline            | A calm, local-first focus timer that reminds you to stand up and look away. |
+
+Download URL was left for after the code signing policy is pushed; the
+candidate is `https://github.com/siderkit/siderkit-break`. When the Foundation
+replies, record the account, organization, and signing IDs here, then wire
+`release.yml` (see the signing-order note in [packaging/README.md](../packaging/README.md)).

@@ -1,0 +1,45 @@
+# Flatpak manifest draft for Flathub.
+#
+# Open questions before submission:
+# - The in-app updater must be disabled inside the sandbox (detect
+#   /.flatpak-info); Flathub updates the app.
+# - The sandbox moves user data to ~/.var/app/com.siderkit.break/.
+# - Global shortcuts and tray behavior need a manual test under X11/Wayland.
+# - Screenshots and a real release entry are missing from the metainfo.
+app-id: com.siderkit.break
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: siderkit-break
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  # Tray icon (StatusNotifier).
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --filesystem=xdg-run/tray-icon:create
+  # Launch at login writes into the real autostart folder.
+  - --filesystem=xdg-config/autostart:create
+modules:
+  - name: siderkit-break
+    buildsystem: simple
+    sources:
+      - type: file
+        url: https://github.com/siderkit/siderkit-break/releases/download/v1.0.5/Siderkit-Break_linux_amd64.deb
+        sha256: bc543b5206ea5b796e63a640e9ac4d906412ebabd666fe79eab6173dbeac5c2a
+        only-arches: [x86_64]
+      - type: file
+        path: com.siderkit.break.metainfo.xml
+    build-commands:
+      - set -e
+      - mkdir deb-extract
+      - ar -x *.deb --output deb-extract
+      - tar -C deb-extract -xf deb-extract/data.tar.gz
+      - install -Dm755 deb-extract/usr/bin/siderkit-break /app/bin/siderkit-break
+      - install -Dm644 "deb-extract/usr/share/applications/Siderkit Break.desktop" /app/share/applications/com.siderkit.break.desktop
+      - sed -i 's/^Icon=.*/Icon=com.siderkit.break/' /app/share/applications/com.siderkit.break.desktop
+      - install -Dm644 deb-extract/usr/share/icons/hicolor/32x32/apps/siderkit-break.png /app/share/icons/hicolor/32x32/apps/com.siderkit.break.png
+      - install -Dm644 deb-extract/usr/share/icons/hicolor/128x128/apps/siderkit-break.png /app/share/icons/hicolor/128x128/apps/com.siderkit.break.png
+      - install -Dm644 deb-extract/usr/share/icons/hicolor/256x256@2/apps/siderkit-break.png /app/share/icons/hicolor/256x256@2/apps/com.siderkit.break.png
+      - install -Dm644 com.siderkit.break.metainfo.xml /app/share/metainfo/com.siderkit.break.metainfo.xml

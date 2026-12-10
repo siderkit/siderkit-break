@@ -64,6 +64,11 @@ Windows 10 1809–21H2 are supported targets but have not been verified on physi
 
 Linux notes: the floating countdown needs a compositor that lets the app position a top-level window. Wayland does not provide that capability, so positioning, click-through, and global shortcuts may not work. Use an X11 session for the full experience. GNOME also needs an AppIndicator extension for the tray icon.
 
+## Code signing policy
+
+Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+See [CODE_SIGNING.md](CODE_SIGNING.md) for the roles and the privacy policy.
+
 ## Build from source
 
 Prerequisites: Node.js 22 or newer, pnpm 12, a Rust toolchain, and the platform build tools required by the desktop framework.

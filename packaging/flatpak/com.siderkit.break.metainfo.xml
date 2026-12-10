@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Draft AppStream data. Flathub requires real screenshots and release
+     entries before the submission is accepted. -->
+<component type="desktop-application">
+  <id>com.siderkit.break</id>
+  <name>Siderkit Break</name>
+  <summary>A tiny, calm break reminder</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <description>
+    <p>
+      Siderkit Break keeps a focus timer out of your way with a tray presence and a small
+      always-on-top countdown. It is local-first, needs no account, and ships 40 UI languages.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.siderkit.break.desktop</launchable>
+  <url type="homepage">https://siderkit.com/</url>
+  <url type="bugtracker">https://github.com/siderkit/siderkit-break/issues</url>
+  <developer id="com.siderkit">
+    <name>Siderkit</name>
+  </developer>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.0.5" date="2026-12-10" />
+  </releases>
+</component>

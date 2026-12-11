@@ -12,6 +12,12 @@ name: siderkit-break
 base: core22
 version: '1.0.5'
 summary: A tiny, calm break reminder
+title: Siderkit Break
+contact: https://github.com/siderkit/siderkit-break/issues
+issues: https://github.com/siderkit/siderkit-break/issues
+source-code: https://github.com/siderkit/siderkit-break
+website: https://siderkit.com/
+license: GPL-3.0-only
 description: |
   Siderkit Break keeps a focus timer out of your way with a tray presence and
   a small always-on-top countdown. It is local-first, needs no account, and
@@ -73,8 +79,17 @@ parts:
     stage-packages:
       - libwebkit2gtk-4.1-0
       - libayatana-appindicator3-1
+    # The gnome extension's content snap ships the matching Mesa stack; the
+    # host's older staged Mesa makes libEGL abort with a DRI driver mismatch.
+    stage:
+      - -usr/lib/$SNAPCRAFT_ARCH_TRIPLET/dri
+      - -usr/lib/$SNAPCRAFT_ARCH_TRIPLET/libEGL_mesa.so*
+      - -usr/lib/$SNAPCRAFT_ARCH_TRIPLET/libGLX_mesa.so*
+      - -usr/lib/$SNAPCRAFT_ARCH_TRIPLET/libgallium*
+      - -usr/lib/$SNAPCRAFT_ARCH_TRIPLET/libglapi.so*
     override-build: |
       set -eu
+      rustup default stable
       corepack enable
       pnpm install --frozen-lockfile
       pnpm tauri build --bundles deb

@@ -1,5 +1,10 @@
 # Flatpak manifest draft for Flathub.
 #
+# `shared-modules` must be a git submodule at the manifest root:
+#   git submodule add https://github.com/flathub/shared-modules.git shared-modules
+# The GNOME runtime does not ship the tray library, and the app exits at
+# startup without it.
+#
 # Open questions before submission:
 # - The in-app updater must be disabled inside the sandbox (detect
 #   /.flatpak-info); Flathub updates the app.
@@ -22,6 +27,7 @@ finish-args:
   # Launch at login writes into the real autostart folder.
   - --filesystem=xdg-config/autostart:create
 modules:
+  - shared-modules/libayatana-appindicator/libayatana-appindicator-gtk3.json
   - name: siderkit-break
     buildsystem: simple
     sources:

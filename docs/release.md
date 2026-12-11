@@ -46,13 +46,16 @@ All three are now `1.0.5`, the reminder-focus fix. `1.0.4` was the license-only 
 
 ## Artifact matrix
 
-| Platform                  | Command                                                          | Artifacts                      |
-| ------------------------- | ---------------------------------------------------------------- | ------------------------------ |
-| Windows 10 1809+ / 11 x64 | `pnpm tauri build --bundles nsis`                                | `*-setup.exe`                  |
-| macOS 10.15.7+ / 11.0+    | `pnpm tauri build --target universal-apple-darwin --bundles dmg` | one universal `*.dmg`          |
-| Ubuntu 22.04+ (X11)       | `pnpm tauri build --bundles deb,rpm,appimage`                    | `*.deb`, `*.rpm`, `*.AppImage` |
+| Platform                  | Command                                                          | Artifacts                                                    |
+| ------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------ |
+| Windows 10 1809+ / 11 x64 | `pnpm tauri build --bundles nsis`                                | `*-setup.exe`                                                |
+| macOS 10.15.7+ / 11.0+    | `pnpm tauri build --target universal-apple-darwin --bundles dmg` | one universal `*.dmg`                                        |
+| Ubuntu 22.04+ (X11)       | `pnpm tauri build --bundles deb,rpm,appimage`                    | `*.deb`, `*.rpm`, `Siderkit-Break_amd64.AppImage` + `.zsync` |
 
 `bundle.targets` in `src-tauri/tauri.conf.json` lists exactly these five formats; Tauri drops the ones that do not belong to the host platform. Windows therefore builds NSIS and nothing else, including a bare `pnpm tauri build`. The MSI was retired in `1.0.0-rc.1`: a managed Windows 11 machine rejected it with Windows Installer error 1625 while the NSIS package installed and uninstalled normally.
+
+The AppImage is repacked in CI after the Tauri build: the AppDir is extracted, `appimagetool -u` embeds
+`gh-releases-zsync|siderkit|siderkit-break|latest|Siderkit-Break_amd64.AppImage.zsync`, and `zsyncmake` writes the matching `.zsync` file. AppImageUpdate and similar tools can then update it in place, and the asset name drops `linux` because every AppImage is for Linux. The repack was verified in the Ubuntu VM (2026-12-11): the update information is readable from the finished file and the `.zsync` is generated.
 
 A release build adds `--config src-tauri/tauri.release.conf.json` to Windows. That config sets `bundle.createUpdaterArtifacts` and makes Tauri emit the `.sig` file next to the NSIS installer; it requires `TAURI_SIGNING_PRIVATE_KEY`. Since `1.0.3` the repository secret holds the empty-passphrase key (the whole key file on one line), so `release.yml` signs Windows without a local build. Do not use the release config for a local smoke build unless the key is set.
 

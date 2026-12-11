@@ -106,6 +106,21 @@ jobs:
           workspaces: src-tauri
       - run: pnpm install --frozen-lockfile
       - run: pnpm tauri build --bundles deb,rpm,appimage
+      - name: Embed AppImage update information
+        env:
+          UPDATE_INFO: gh-releases-zsync|siderkit|siderkit-break|latest|Siderkit-Break_amd64.AppImage.zsync
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y zsync
+          curl -fsSL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          appimage="$(find src-tauri/target/release/bundle/appimage -name '*.AppImage' -type f | head -n 1)"
+          "$appimage" --appimage-extract >/dev/null
+          chmod -R a+rX squashfs-root
+          rm "$appimage"
+          # Tauri has no option for update information, so the AppDir is
+          # repacked with it and zsyncmake writes the matching .zsync file.
+          APPIMAGE_EXTRACT_AND_RUN=1 ./appimagetool --no-appstream -u "$UPDATE_INFO" squashfs-root "$appimage"
       - uses: actions/upload-artifact@v4
         with:
           name: linux
@@ -114,6 +129,7 @@ jobs:
             src-tauri/target/release/bundle/deb/*.deb
             src-tauri/target/release/bundle/rpm/*.rpm
             src-tauri/target/release/bundle/appimage/*.AppImage
+            src-tauri/target/release/bundle/appimage/*.zsync
 
   publish:
     name: Draft release
@@ -143,8 +159,9 @@ jobs:
           deb="$(find dist -name '*.deb' -type f | head -n 1)"
           rpm="$(find dist -name '*.rpm' -type f | head -n 1)"
           appimage="$(find dist -name '*.AppImage' -type f | head -n 1)"
+          zsync="$(find dist -name '*.AppImage.zsync' -type f | head -n 1)"
           test -n "$exe" && test -n "$sig" && test -n "$dmg"
-          test -n "$deb" && test -n "$rpm" && test -n "$appimage"
+          test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$zsync"
           # Asset names stay version-free: the tag already carries the version,
           # so `dl.siderkit.com/<product>/releases/<version>/<file>` maps onto
           # them.
@@ -153,7 +170,8 @@ jobs:
           cp "$dmg" "out/Siderkit-Break_macos_universal.dmg"
           cp "$deb" "out/Siderkit-Break_linux_amd64.deb"
           cp "$rpm" "out/Siderkit-Break_linux_x86_64.rpm"
-          cp "$appimage" "out/Siderkit-Break_linux_amd64.AppImage"
+          cp "$appimage" "out/Siderkit-Break_amd64.AppImage"
+          cp "$zsync" "out/Siderkit-Break_amd64.AppImage.zsync"
           (cd out && sha256sum Siderkit-Break_* > SHA256SUMS.txt)
       - name: Build the branded manifest
         run: |

@@ -105,8 +105,11 @@ China.
 - [x] Prepare the Homebrew Cask file (`packaging/homebrew/`).
 - [x] Add AppStream metainfo and prepare the Flatpak manifest (`packaging/flatpak/`).
 - [x] Draft the snapcraft.yaml (`packaging/snap/`).
-- [ ] Submit the prepared manifests to their stores once the release assets are final.
-- [ ] Add an AppImageHub entry.
+- [x] Submit the prepared manifests to their stores once the release assets are final.
+- [x] Add an AppImageHub entry (PR AppImage/appimage.github.io#13396; the catalog test
+      passed with `screenshot-ok`).
+- [x] Embed AppImage update information and publish the `.zsync` companion, and drop
+      `linux` from the AppImage asset name (verified in the Ubuntu VM on 2026-12-11).
 - [ ] Revisit Apple notarization and the Microsoft Store in the paid round.
 
 ## 8. Decisions recorded

@@ -9,14 +9,12 @@
     icon,
     title,
     body,
-    autoDismissMs = null,
     actions,
   }: {
     tone: ReminderTone;
     icon: ReminderIcon;
     title: string;
     body: string;
-    autoDismissMs?: number | null;
     actions: Snippet;
   } = $props();
 
@@ -57,13 +55,6 @@
   <div class="l-reminder-card__actions" data-card-actions>
     {@render actions()}
   </div>
-  {#if autoDismissMs}
-    <span
-      class="l-reminder-card__deadline"
-      style:animation-duration={`${autoDismissMs}ms`}
-      aria-hidden="true"
-    ></span>
-  {/if}
 </section>
 
 <style>
@@ -151,27 +142,9 @@
     white-space: nowrap;
   }
 
-  .l-reminder-card__deadline {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    block-size: var(--sk-space-3xs);
-    background: hsl(var(--reminder-accent) / 0.55);
-    transform-origin: left center;
-    animation-name: l-reminder-card-countdown;
-    animation-timing-function: linear;
-    animation-fill-mode: forwards;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .l-reminder-card {
       animation: l-reminder-card-enter var(--sk-duration-slow) var(--sk-ease-standard) both;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .l-reminder-card__deadline {
-      display: none;
     }
   }
 
@@ -179,16 +152,6 @@
     from {
       opacity: 0;
       transform: translateY(var(--sk-space-xs)) scale(0.985);
-    }
-  }
-
-  @keyframes l-reminder-card-countdown {
-    from {
-      transform: scaleX(1);
-    }
-
-    to {
-      transform: scaleX(0);
     }
   }
 </style>

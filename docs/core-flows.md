@@ -97,7 +97,7 @@ Paused is a substate of the current phase. It stores the phase, the remaining ti
 
 1. The core marks the break `Completed`.
 2. It enters Idle, or starts focus automatically when `auto_start_focus` is on.
-3. When reminders are on, it shows the break-complete card: “Break over. Ready to focus?” with Start focus when idle. The card never pulls the keyboard away from another program: it is shown passively unless Siderkit Break is already in front. When focus already started, it closes itself after 8 seconds.
+3. When reminders are on, it shows the break-complete card: “Break over. Ready to focus?” with Start focus when idle. The card never pulls the keyboard away from another program: it is shown passively unless Siderkit Break is already in front. It stays until the user closes it or chooses an action.
 4. It does not start the next focus automatically by default.
 5. The overlay shows the idle state or hides, depending on settings.
 

@@ -2,6 +2,12 @@
 
 All notable changes to Siderkit Break are recorded here. `1.0.0` is the first stable release.
 
+## [1.0.6] - 2026-12-11
+
+### Fixed
+
+- **Reminder cards no longer close themselves.** The break-complete card used to disappear after 8 seconds when the next phase had already started, which could hide the reminder while you were away. Every card now stays until you close it or choose an action.
+
 ## [1.0.5] - 2026-12-10
 
 ### Fixed

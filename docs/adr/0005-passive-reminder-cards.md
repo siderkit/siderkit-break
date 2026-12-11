@@ -61,8 +61,8 @@ Positive:
 Negative:
 
 - A passive card needs one click before it responds to the keyboard.
-- A card the user ignores stays on top until dismissed; the 8-second auto-close
-  still applies only to the break-complete card shown while focus runs.
+- A card the user ignores stays on top until dismissed; no card closes itself
+  (see [ADR-0006](0006-no-auto-dismiss.md)).
 
 ## Follow-up
 

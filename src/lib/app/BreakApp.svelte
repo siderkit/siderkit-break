@@ -17,8 +17,6 @@
   import { timerStore } from '../state/timer.store.svelte.ts';
   import Button from '../ui/Button.svelte';
 
-  /** How long a card stays while the next phase already runs unattended. */
-  const AUTO_DISMISS_MS = 8000;
   /** The reminder card never gets narrower than a comfortable three-button row. */
   const BREAK_BASE_WIDTH = 360;
 
@@ -28,9 +26,6 @@
   const snapshot = $derived(timerStore.snapshot);
   const countdownMinutes = $derived(notice?.kind === 'CountdownDone' ? notice.minutes : 0);
   const runningBreak = $derived(snapshot.phase === 'ShortBreak' || snapshot.phase === 'LongBreak');
-  const autoDismissMs = $derived(
-    notice?.kind === 'BreakDone' && snapshot.phase !== 'Idle' ? AUTO_DISMISS_MS : null,
-  );
 
   onMount(() => {
     void timerStore.init();
@@ -69,16 +64,6 @@
       stopNotice?.();
       timerStore.destroy();
     };
-  });
-
-  // A break that ended into an automatic focus must not leave a card on top of
-  // the running session, so it closes itself after the user has had a moment.
-  $effect(() => {
-    if (autoDismissMs === null) {
-      return;
-    }
-    const timeout = setTimeout(() => void dismissNotice(), autoDismissMs);
-    return () => clearTimeout(timeout);
   });
 
   // The native window is a fixed HUD, so it follows the measured card size.
@@ -221,7 +206,6 @@
       icon="Check"
       title={m['notification.break.title']()}
       body={m['notification.break.body']()}
-      {autoDismissMs}
     >
       {#snippet actions()}
         {#if snapshot.phase === 'Idle'}

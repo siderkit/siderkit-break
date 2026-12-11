@@ -1,6 +1,6 @@
 # Release guide
 
-> Status: `1.0.5` is published on GitHub Releases and served through `https://dl.siderkit.com` (2026-12-10). `1.0.4` stays online as the previous release; everything before it was withdrawn on 2026-12-10.
+> Status: `1.0.6` is published on GitHub Releases and served through `https://dl.siderkit.com` (2026-12-11). `1.0.5` stays online as the previous release; everything before `1.0.4` was withdrawn on 2026-12-10.
 
 ## Update host
 
@@ -42,7 +42,7 @@ The release keeps the manifest version identical in:
 - `src-tauri/Cargo.toml`
 - `src-tauri/tauri.conf.json`
 
-All three are now `1.0.5`, the reminder-focus fix. `1.0.4` was the license-only release that moved Break to `GPL-3.0-only`; every earlier release was under `Apache-2.0`, and those grants remain valid for copies already distributed even though the releases and tags were withdrawn. The app reads the Tauri version at runtime for the About panel.
+All three are now `1.0.6`, which keeps every reminder card open until the user acts. `1.0.4` was the license-only release that moved Break to `GPL-3.0-only`; every earlier release was under `Apache-2.0`, and those grants remain valid for copies already distributed even though the releases and tags were withdrawn. The app reads the Tauri version at runtime for the About panel.
 
 ## Release standards
 
@@ -93,6 +93,20 @@ The AppImage is repacked in CI after the Tauri build: the AppDir is extracted, `
 A release build adds `--config src-tauri/tauri.release.conf.json` to Windows. That config sets `bundle.createUpdaterArtifacts` and makes Tauri emit the `.sig` file next to the NSIS installer; it requires `TAURI_SIGNING_PRIVATE_KEY`. Since `1.0.3` the repository secret holds the empty-passphrase key (the whole key file on one line), so `release.yml` signs Windows without a local build. Do not use the release config for a local smoke build unless the key is set.
 
 The build workflow in `.github/workflows/build.yml` runs the same commands and uploads the bundles as workflow artifacts. It does not create a GitHub release.
+
+## CI build record (2026-12-11, 1.0.6)
+
+`1.0.6` removes the last auto-close from the reminder cards. The first run,
+`48706463940`, built every package but failed in the draft job: the AppImage
+repack produced the `.zsync` outside the bundle directory, so the Linux
+artifact carried three files instead of four and `Normalize artifact names`
+failed on the empty glob. The workflow now moves the `.zsync` next to the
+AppImage before uploading. Nothing had been published, so the `v1.0.6` tag was
+deleted and re-pushed on the fixed commit; run `48709529013` succeeded in all
+four jobs. The draft carried ten assets, including `Siderkit-Break_amd64.AppImage`
+and its `.zsync`, and both updater manifests carried the CHANGELOG notes
+(`scripts/release-notes.mjs`) without a manual post-step. The draft was
+published and the live Worker manifest reports `1.0.6`.
 
 ## CI build record (2026-12-10, 1.0.5)
 

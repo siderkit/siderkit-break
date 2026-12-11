@@ -141,6 +141,15 @@ jobs:
           # Tauri has no option for update information, so the AppDir is
           # repacked with it and zsyncmake writes the matching .zsync file.
           APPIMAGE_EXTRACT_AND_RUN=1 ./appimagetool --no-appstream -u "$UPDATE_INFO" squashfs-root "$appimage"
+          # zsyncmake does not always write beside the destination, so make
+          # sure the .zsync sits next to the AppImage before the upload.
+          bundle="$(dirname "$appimage")"
+          if ! ls "$bundle"/*.zsync >/dev/null 2>&1; then
+            zsync="$(find . -maxdepth 2 -name '*.AppImage.zsync' | head -n 1)"
+            test -n "$zsync"
+            mv "$zsync" "$bundle/"
+          fi
+          ls -l "$bundle"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: linux

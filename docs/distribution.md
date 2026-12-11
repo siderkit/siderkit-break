@@ -99,6 +99,15 @@ China.
 
 ## 7. Next actions
 
+Submission status (2026-12-11):
+
+- winget: PR microsoft/winget-pkgs#503111 is open; it waits for the maintainer
+  to post the CLA agreement.
+- AppImageHub: PR AppImage/appimage.github.io#13396 passed the catalog test
+  (`screenshot-ok`) and waits for a maintainer merge.
+- Homebrew Cask: PR Homebrew/homebrew-cask#310082 was closed by the template
+  bot; defer until it can be audited on macOS and the DMG is notarized.
+
 - [x] Apply to SignPath Foundation with the repository URL and a `CODE_SIGNING.md`
       (submitted 2026-12-10; waiting for review, no SLA).
 - [x] Prepare the winget manifest (`packaging/winget/`).

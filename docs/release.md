@@ -44,6 +44,39 @@ The release keeps the manifest version identical in:
 
 All three are now `1.0.5`, the reminder-focus fix. `1.0.4` was the license-only release that moved Break to `GPL-3.0-only`; every earlier release was under `Apache-2.0`, and those grants remain valid for copies already distributed even though the releases and tags were withdrawn. The app reads the Tauri version at runtime for the About panel.
 
+## Release standards
+
+Every release follows the same rules. The ones marked (pending) need an
+account or a key the maintainer has to provide.
+
+- **Versioning:** Semantic Versioning. `CHANGELOG.md` follows Keep a Changelog
+  and is the single source of the release notes: `scripts/release-notes.mjs`
+  feeds both the GitHub release body and the updater manifests, so the three
+  never drift.
+- **One version:** `package.json`, `src-tauri/Cargo.toml`,
+  `src-tauri/tauri.conf.json`, and a `CHANGELOG.md` section must all equal the
+  tag; the release workflow fails otherwise.
+- **Tags:** annotated tags. Signed tags (`git tag -s`) are the standard, but
+  require a maintainer GPG key (pending).
+- **CI only:** release artifacts are built by the tag workflow, never uploaded
+  from a laptop. Every `uses:` is pinned to a commit SHA, and each job gets the
+  least permission it needs (`contents: read` plus `id-token`/`attestations`
+  for the build jobs, `contents: write` only for the draft).
+- **Build provenance:** the Windows, macOS, and Linux jobs attest their
+  artifacts with `actions/attest-build-provenance`; users can verify with
+  `gh attestation verify <file> --repo siderkit/siderkit-break`.
+- **Integrity:** `SHA256SUMS.txt` covers every asset, the Windows installer
+  carries the minisign updater signature, and the AppImage embeds
+  `gh-releases-zsync` update information with a published `.zsync`.
+  Signing the checksum file itself with a maintainer key is pending.
+- **Draft first:** CI creates a draft release; a human checks assets,
+  checksums, signatures, and the verification checklist, then publishes it.
+  GitHub's immutable releases setting is recommended but not enabled yet
+  (repository setting).
+- **Verify after publish:** `promote.yml` checks the live manifest and the
+  installer URL.
+- **Rollback:** publish a higher patch version. Never reuse a version number.
+
 ## Artifact matrix
 
 | Platform                  | Command                                                          | Artifacts                                                    |

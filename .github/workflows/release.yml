@@ -223,7 +223,9 @@ jobs:
           cp "$zsync" "out/Siderkit-Break_amd64.AppImage.zsync"
           (cd out && sha256sum Siderkit-Break_* > SHA256SUMS.txt)
       - name: Extract the release notes
-        run: node scripts/release-notes.mjs --version "$VERSION" --out out/RELEASE_NOTES.md
+        run: |
+          node scripts/release-notes.mjs --version "$VERSION" --out out/RELEASE_NOTES.md
+          node scripts/release-notes.mjs --version "$VERSION" --summary --out out/RELEASE_NOTES.txt
       - name: Build the branded manifest
         run: |
           node scripts/make-latest-json.mjs \
@@ -231,7 +233,7 @@ jobs:
             --installer "out/Siderkit-Break_windows_x64-setup.exe" \
             --signature "out/Siderkit-Break_windows_x64-setup.exe.sig" \
             --url "https://dl.siderkit.com/siderkit-break/releases/$VERSION/Siderkit-Break_windows_x64-setup.exe" \
-            --notes-file out/RELEASE_NOTES.md \
+            --notes-file out/RELEASE_NOTES.txt \
             --out out/latest-dl.json
       - name: Build the GitHub fallback manifest
         run: |
@@ -240,7 +242,7 @@ jobs:
             --installer "out/Siderkit-Break_windows_x64-setup.exe" \
             --signature "out/Siderkit-Break_windows_x64-setup.exe.sig" \
             --url "https://github.com/${{ github.repository }}/releases/download/$TAG/Siderkit-Break_windows_x64-setup.exe" \
-            --notes-file out/RELEASE_NOTES.md \
+            --notes-file out/RELEASE_NOTES.txt \
             --out out/latest.json
       - name: Create or update the draft release
         run: |

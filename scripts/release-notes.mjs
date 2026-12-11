@@ -8,16 +8,23 @@ import process from 'node:process';
 
 const USAGE = `Usage:
   node scripts/release-notes.mjs --version 1.0.5 \\
-    [--changelog CHANGELOG.md] [--out release-notes.md]`;
+    [--changelog CHANGELOG.md] [--summary] [--out release-notes.md]
+
+--summary keeps one sentence for the in-app update prompt, which shows the
+notes as plain text; the GitHub release body keeps the full Markdown.`;
 
 function parseArgs(argv) {
-  const options = { changelog: 'CHANGELOG.md' };
+  const options = { changelog: 'CHANGELOG.md', summary: false };
   const valued = new Set(['version', 'changelog', 'out']);
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
     if (argument === '--help' || argument === '-h') {
       console.log(USAGE);
       process.exit(0);
+    }
+    if (argument === '--summary') {
+      options.summary = true;
+      continue;
     }
     if (!argument.startsWith('--')) {
       throw new Error(`unexpected argument: ${argument}`);
@@ -56,12 +63,38 @@ function notesFor(changelog, version) {
   return `${notes}\n`;
 }
 
+function toPlain(markdown) {
+  return markdown
+    .split(/\r?\n/)
+    .map((line) =>
+      line
+        .replace(/^#+\s*/, '')
+        .replace(/\*\*(.+?)\*\*/g, '$1')
+        .replace(/`([^`]+)`/g, '$1'),
+    )
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+/** One sentence for the update prompt: the first bullet, markdown stripped. */
+function summarize(markdown, version) {
+  const section = notesFor(markdown, version);
+  const bullet = section.split(/\r?\n/).find((line) => line.startsWith('- '));
+  const text = toPlain((bullet ?? section).replace(/^-\s*/, ''));
+  const sentence = text.match(/^(.+?[.!?。！？])(?:\s|$)/);
+  return `${sentence ? sentence[1] : text}\n`;
+}
+
 function main() {
   const options = parseArgs(process.argv.slice(2));
   if (!options.version) {
     throw new Error('missing --version');
   }
-  const notes = notesFor(fs.readFileSync(options.changelog, 'utf8'), options.version);
+  const markdown = fs.readFileSync(options.changelog, 'utf8');
+  const notes = options.summary
+    ? summarize(markdown, options.version)
+    : notesFor(markdown, options.version);
   if (options.out) {
     const target = path.resolve(options.out);
     fs.mkdirSync(path.dirname(target), { recursive: true });

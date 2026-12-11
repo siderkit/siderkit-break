@@ -53,7 +53,6 @@
       {#if phase === 'Available' && status.notes}
         <p class="l-update-dialog__notes">{status.notes}</p>
       {/if}
-
       {#if phase === 'Downloading'}
         <div
           class="l-update-dialog__track"
@@ -70,19 +69,19 @@
         </div>
       {/if}
 
-      <p class="l-update-dialog__line">
-        {#if phase === 'Downloading'}
-          {m['update.state.downloading']({ percent: String(percent), size })}
-        {:else if phase === 'Ready'}
-          {m['update.state.ready']({ version: status.version ?? '' })}
-        {:else if phase === 'Installing'}
-          {m['update.state.installing']()}
-        {:else if phase === 'Failed'}
-          {m['update.state.failed']()}
-        {:else}
-          {m['update.state.available']({ version: status.version ?? '' })}
-        {/if}
-      </p>
+      {#if phase !== 'Available'}
+        <p class="l-update-dialog__line">
+          {#if phase === 'Downloading'}
+            {m['update.state.downloading']({ percent: String(percent), size })}
+          {:else if phase === 'Ready'}
+            {m['update.state.ready']({ version: status.version ?? '' })}
+          {:else if phase === 'Installing'}
+            {m['update.state.installing']()}
+          {:else if phase === 'Failed'}
+            {m['update.state.failed']()}
+          {/if}
+        </p>
+      {/if}
 
       {#if updateStore.error}
         <p class="l-update-dialog__error" role="alert">{updateStore.error}</p>
@@ -178,8 +177,8 @@
     overflow: hidden;
     white-space: pre-line;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   .l-update-dialog__track {
